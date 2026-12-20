@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "stage": "published",
+  "holdout_data_loaded": true,
+  "pid": 1760,
+  "started_at_utc": "2026-12-20T15:15:13.958489+00:00",
+  "history": [
+    {
+      "stage": "lock_acquired",
+      "at_utc": "2026-12-20T15:15:13.958499+00:00"
+    },
+    {
+      "stage": "data_loaded",
+      "at_utc": "2026-12-20T15:15:38.984894+00:00"
+    },
+    {
+      "stage": "partitions_verified",
+      "at_utc": "2026-12-20T15:15:39.320822+00:00"
+    },
+    {
+      "stage": "model_fitted",
+      "at_utc": "2026-12-20T15:15:43.913260+00:00"
+    },
+    {
+      "stage": "holdout_predicted",
+      "at_utc": "2026-12-20T15:15:44.406287+00:00"
+    },
+    {
+      "stage": "metrics_computed",
+      "at_utc": "2026-12-20T15:16:12.617646+00:00"
+    },
+    {
+      "stage": "published",
+      "at_utc": "2026-12-20T15:16:12.629866+00:00"
+    }
+  ],
+  "summary_path": "final_evaluation_summary.json"
+}
