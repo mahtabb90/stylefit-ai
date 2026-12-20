@@ -218,14 +218,35 @@ def build_model_specs(
     return specs
 
 
-def prepare_development_data(
+@dataclass(frozen=True)
+class PartitionedData:
+    """Both sides of the deterministic user-disjoint development/holdout split.
+
+    Only the final-evaluation workflow may consume the holdout fields. Model
+    development code must use ``prepare_development_data``, which returns the
+    development side only.
+    """
+
+    development_X: pd.DataFrame
+    development_y: pd.Series
+    development_users: pd.Series
+    holdout_X: pd.DataFrame
+    holdout_y: pd.Series
+    holdout_users: pd.Series
+    all_index: pd.Index
+    manifest: Dict[str, Any]
+
+
+def partition_development_and_holdout(
     raw_df: pd.DataFrame,
     config: ComparisonConfig,
-) -> Tuple[pd.DataFrame, pd.Series, pd.Series, Dict[str, Any]]:
-    """Clean data and isolate an untouched, user-disjoint final holdout.
+) -> PartitionedData:
+    """Clean data and deterministically split it into development and holdout.
 
-    Only development features, labels, and groups are returned. Holdout labels and
-    features remain local to this function and are never exposed to model selection.
+    This is the single source of truth for the partition used since the baseline
+    phase (``unseen_user_split`` with ``config.holdout_n_splits`` and
+    ``config.random_state``). ``all_index`` is the full cleaned, de-duplicated
+    row index, used to verify complete and disjoint coverage.
     """
     cleaned = remove_exact_duplicates(clean_dataset(raw_df))
     approved_features = select_general_fit_features(cleaned)
@@ -262,7 +283,34 @@ def prepare_development_data(
         "development_unique_users": int(pd.Series(development_users).nunique()),
         "all_classes_present": set(holdout_y.unique()) == set(CLASS_ORDER),
     }
-    return development_X, development_y, development_users, holdout_manifest
+    return PartitionedData(
+        development_X=development_X,
+        development_y=development_y,
+        development_users=development_users,
+        holdout_X=holdout_frame[GENERAL_FIT_FEATURES].copy(),
+        holdout_y=holdout_y,
+        holdout_users=holdout_users,
+        all_index=split_frame.index,
+        manifest=holdout_manifest,
+    )
+
+
+def prepare_development_data(
+    raw_df: pd.DataFrame,
+    config: ComparisonConfig,
+) -> Tuple[pd.DataFrame, pd.Series, pd.Series, Dict[str, Any]]:
+    """Clean data and isolate a user-disjoint final holdout.
+
+    Only development features, labels, and groups are returned. Holdout labels and
+    features never leave this function and are never exposed to model selection.
+    """
+    partitioned = partition_development_and_holdout(raw_df, config)
+    return (
+        partitioned.development_X,
+        partitioned.development_y,
+        partitioned.development_users,
+        partitioned.manifest,
+    )
 
 
 def _flatten_fold_result(

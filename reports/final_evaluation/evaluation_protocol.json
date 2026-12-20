@@ -1,0 +1,206 @@
+{
+  "protocol_version": "1.0",
+  "phase": "final_model_evaluation",
+  "model": {
+    "name": "XGBoost (Balanced Sample Weights)",
+    "estimator": "xgboost.XGBClassifier wrapped by src.model_comparison.FixedClassXGBClassifier",
+    "parameters": {
+      "objective": "multi:softprob",
+      "num_class": 3,
+      "n_estimators": 250,
+      "max_depth": 6,
+      "learning_rate": 0.08,
+      "min_child_weight": 5,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "tree_method": "hist",
+      "eval_metric": "mlogloss",
+      "n_jobs": -1,
+      "random_state": 42
+    },
+    "size_strategy": "categorical",
+    "scale_numeric": false,
+    "balanced_sample_weight": true,
+    "sample_weight_rule": "sklearn compute_sample_weight('balanced', development labels only)",
+    "preprocessing": {
+      "builder": "src.preprocessing.build_preprocessor",
+      "scale_numeric": false,
+      "size_strategy": "categorical",
+      "min_category_frequency": 100,
+      "sparse_output": true,
+      "numeric": "median imputation, unscaled",
+      "categorical": "constant '__missing__' imputation + OneHotEncoder(handle_unknown='infrequent_if_exist')",
+      "fit_on": "development partition only; holdout is transform-only"
+    }
+  },
+  "features": [
+    "parsed_height_inches",
+    "parsed_weight_lbs",
+    "bust_band_size",
+    "bust_cup_size",
+    "body_type",
+    "age",
+    "size",
+    "category",
+    "rented_for"
+  ],
+  "excluded_from_inputs": [
+    "rating",
+    "review_text",
+    "review_summary",
+    "user_id",
+    "item_id",
+    "review_date",
+    "fit"
+  ],
+  "identifier_use": "user_id only for partition integrity checks and the user-level bootstrap (in memory, never persisted)",
+  "class_order": [
+    "small",
+    "fit",
+    "large"
+  ],
+  "probability_label_encoding": {
+    "small": 0,
+    "fit": 1,
+    "large": 2
+  },
+  "partition": {
+    "method": "src.model_comparison.partition_development_and_holdout -> src.splitting.unseen_user_split",
+    "random_state": 42,
+    "holdout_n_splits": 5,
+    "development_rows": 153884,
+    "development_unique_users": 84130,
+    "holdout_rows": 38471,
+    "holdout_unique_users": 21441,
+    "total_rows": 192355,
+    "manifest_status": "sealed_not_evaluated",
+    "development_fingerprint_sha256": "839c0a69d56422f9e494fe9b502f210653f21d00fcda98d57cd6b2675d7203da",
+    "primary_integrity_checks": [
+      "deterministic reconstruction of the original split",
+      "development fingerprint equals the explainability-phase fingerprint",
+      "expected development and holdout row and user counts",
+      "zero overlapping users",
+      "complete and disjoint row coverage of the cleaned, de-duplicated data"
+    ],
+    "supporting_evidence": {
+      "historical_holdout_fit_share": 0.737751,
+      "source": "notebooks/02_baseline_models.ipynb, Dummy (Most Frequent) accuracy, Unseen User",
+      "comparison": "reconstructed 'fit' share rounded to 6 decimals",
+      "role": "supporting evidence only; not a gate"
+    }
+  },
+  "holdout_history": {
+    "summary": "First holdout evaluation of the locked XGBoost candidate, with documented prior baseline exposure. The partition is not pristine.",
+    "partition_defined": "2026-08-03 (baseline phase, commit dc7e644) by unseen_user_split(n_splits=5, random_state=42); labelled 'sealed' from the model-comparison phase (2026-09-07).",
+    "prior_exposure": [
+      "Full-dataset dataset audit and exploratory data analysis (cleaning rules, category handling).",
+      "Baseline stratified random 80/20 split mixed these rows into baseline training and test sets.",
+      "Baseline unseen-user benchmark evaluated Dummy and unweighted Logistic Regression on this partition."
+    ],
+    "never_used_for": [
+      "Training, selecting, tuning or thresholding any tree model.",
+      "Selecting the locked XGBoost configuration (development-only user-disjoint CV).",
+      "Explainability analysis (development data only)."
+    ]
+  },
+  "cv_reference": {
+    "macro_f1": {
+      "cv_mean": 0.3611512939574778,
+      "cv_std": 0.0031941039333408,
+      "cv_column": "macro_f1_mean"
+    },
+    "balanced_accuracy": {
+      "cv_mean": 0.4767505032775864,
+      "cv_std": 0.0013730985739966,
+      "cv_column": "balanced_accuracy_mean"
+    },
+    "macro_average_precision": {
+      "cv_mean": 0.4208441735461943,
+      "cv_std": 0.0023322650128403,
+      "cv_column": "macro_pr_auc_mean"
+    },
+    "recall_small": {
+      "cv_mean": 0.5704922808039615,
+      "cv_std": 0.0071262043825954,
+      "cv_column": "recall_small_mean"
+    },
+    "recall_large": {
+      "cv_mean": 0.5166249819260601,
+      "cv_std": 0.0056106740046173,
+      "cv_column": "recall_large_mean"
+    }
+  },
+  "analysis": {
+    "decision_rule": "argmax of predicted class scores (no threshold tuning)",
+    "bootstrap": {
+      "unit": "user (cluster bootstrap; repeated transactions kept with sampling multiplicity)",
+      "n_resamples": 2000,
+      "random_state": 42,
+      "confidence_level": 0.95,
+      "interval": "percentile",
+      "refit": false
+    },
+    "reliability": {
+      "binning": "equal-width",
+      "n_bins": 10,
+      "calibration_model": null
+    },
+    "pr_curve_points": 101,
+    "subgroups": {
+      "min_rows": 1000,
+      "min_small": 100,
+      "min_large": 100,
+      "top_n_categories": 6,
+      "category_selection": "most frequent categories in DEVELOPMENT data"
+    }
+  },
+  "metrics": {
+    "primary": "macro_f1",
+    "secondary": [
+      "accuracy",
+      "balanced_accuracy",
+      "weighted_f1",
+      "macro_average_precision",
+      "macro_roc_auc_ovr"
+    ],
+    "per_class": [
+      "precision",
+      "recall",
+      "f1",
+      "support",
+      "average_precision",
+      "roc_auc_ovr"
+    ],
+    "probability_reliability": [
+      "log_loss",
+      "brier_multiclass",
+      "brier_ovr",
+      "reliability_bins",
+      "expected_calibration_error"
+    ],
+    "average_precision_definition": "sklearn average_precision_score: sum_n (R_n - R_(n-1)) P_n; computed from full predictions",
+    "trapezoidal_pr_auc": "reported separately as a reference; not Average Precision",
+    "uncertainty": "CV std = spread across 3 development folds; bootstrap CI = user-level resampling of fixed holdout predictions"
+  },
+  "references": {
+    "included": "Dummy most_frequent (majority class from development labels)",
+    "excluded": "Random Forest or any other learned model is NOT evaluated on the holdout"
+  },
+  "calibration": "No calibration model. Probabilities are uncalibrated model scores (balanced sample weights).",
+  "forbidden": [
+    "hyperparameter tuning",
+    "threshold optimisation",
+    "feature selection",
+    "model switching",
+    "calibration fitted on holdout"
+  ],
+  "execution": {
+    "command": "python3 -m src.final_evaluation --confirm-sealed-holdout-evaluation",
+    "single_shot": true,
+    "lock_file": "reports/final_evaluation/final_evaluation.lock",
+    "summary_file": "reports/final_evaluation/final_evaluation_summary.json",
+    "recovery": "Lock persists after success or failure; reruns are refused. A failure after holdout data was loaded counts as an exposure and must be documented before any explicitly approved rerun."
+  },
+  "created_at_utc": "2026-12-20T15:10:01.761963+00:00",
+  "protocol_sha256": "3d042a122feeb61a3fda290e9412ce5b464274f257f99e27c4b02183cf896114"
+}
