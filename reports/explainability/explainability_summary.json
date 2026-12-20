@@ -1,0 +1,752 @@
+{
+  "phase": "explainability",
+  "data_scope": "development_only",
+  "final_holdout_evaluated": false,
+  "provenance": {
+    "data_scope": "development_only",
+    "development_rows": 153884,
+    "development_unique_users": 84130,
+    "sealed_holdout_status": "sealed_not_evaluated",
+    "final_holdout_evaluated": false,
+    "development_fingerprint_sha256": "839c0a69d56422f9e494fe9b502f210653f21d00fcda98d57cd6b2675d7203da"
+  },
+  "class_order": [
+    "small",
+    "fit",
+    "large"
+  ],
+  "library_versions": {
+    "shap": "0.54.1",
+    "scikit_learn": "1.8.0",
+    "xgboost": "3.2.0"
+  },
+  "metric_provenance": {
+    "predictive_metrics": "user-disjoint 3-fold CV on development data (model-comparison phase)",
+    "global_explanations": "full-development refit, stratified sample of 3000 development rows",
+    "local_explanations": "out-of-fold fold models on real development rows",
+    "sealed_holdout": "reserved for final production evaluation; not loaded"
+  },
+  "aggregation": {
+    "local": "sum of signed SHAP within business group",
+    "global": "mean(|grouped signed SHAP|) per class; overall = sum over classes",
+    "cross_model": "unit-free shares and Spearman rank correlation only"
+  },
+  "cv_parity": [
+    {
+      "model": "Random Forest (Balanced)",
+      "fold": 1,
+      "macro_f1_recomputed": 0.3662033743500665,
+      "macro_f1_persisted": 0.3662033743500665,
+      "abs_diff": 0.0
+    },
+    {
+      "model": "Random Forest (Balanced)",
+      "fold": 2,
+      "macro_f1_recomputed": 0.37308127591960244,
+      "macro_f1_persisted": 0.3730812759196024,
+      "abs_diff": 5.551115123125783e-17
+    },
+    {
+      "model": "Random Forest (Balanced)",
+      "fold": 3,
+      "macro_f1_recomputed": 0.3654474340803322,
+      "macro_f1_persisted": 0.3654474340803322,
+      "abs_diff": 0.0
+    },
+    {
+      "model": "XGBoost (Balanced Sample Weights)",
+      "fold": 1,
+      "macro_f1_recomputed": 0.3580527624961681,
+      "macro_f1_persisted": 0.3580527624961681,
+      "abs_diff": 0.0
+    },
+    {
+      "model": "XGBoost (Balanced Sample Weights)",
+      "fold": 2,
+      "macro_f1_recomputed": 0.3655470974084046,
+      "macro_f1_persisted": 0.3655470974084046,
+      "abs_diff": 0.0
+    },
+    {
+      "model": "XGBoost (Balanced Sample Weights)",
+      "fold": 3,
+      "macro_f1_recomputed": 0.3598540219678609,
+      "macro_f1_persisted": 0.3598540219678609,
+      "abs_diff": 0.0
+    }
+  ],
+  "global_importance": {
+    "Random Forest": {
+      "height": {
+        "display_name": "Height",
+        "share": 0.016324926910872103,
+        "small": 0.0020760898379941026,
+        "fit": 0.0022082357753353227,
+        "large": 0.0022215290848567014
+      },
+      "weight": {
+        "display_name": "Weight",
+        "share": 0.08969220068389686,
+        "small": 0.015487313685278354,
+        "fit": 0.004843408705333697,
+        "large": 0.01541365970652106
+      },
+      "bust_band": {
+        "display_name": "Bust band",
+        "share": 0.03953750823787754,
+        "small": 0.007272351577535563,
+        "fit": 0.002375674891508159,
+        "large": 0.0061085698776548345
+      },
+      "bust_cup": {
+        "display_name": "Bust cup",
+        "share": 0.028109322859793347,
+        "small": 0.0037250637874575603,
+        "fit": 0.0031884064996009344,
+        "large": 0.0042887342427777595
+      },
+      "body_type": {
+        "display_name": "Body type",
+        "share": 0.07056343065934409,
+        "small": 0.01113940965977273,
+        "fit": 0.00412176511883057,
+        "large": 0.012859957363770273
+      },
+      "age": {
+        "display_name": "Age",
+        "share": 0.026236238255082343,
+        "small": 0.003418919131157699,
+        "fit": 0.0035211899202612753,
+        "large": 0.003515628658553999
+      },
+      "selected_size": {
+        "display_name": "Selected size",
+        "share": 0.421371225621443,
+        "small": 0.08031115275799636,
+        "fit": 0.016867617141853836,
+        "large": 0.0707472479534979
+      },
+      "category": {
+        "display_name": "Clothing category",
+        "share": 0.17734132293252183,
+        "small": 0.022211281960155163,
+        "fit": 0.025772678583212354,
+        "large": 0.022690590422904146
+      },
+      "rental_occasion": {
+        "display_name": "Rental occasion",
+        "share": 0.1308238238391688,
+        "small": 0.01780835006612402,
+        "fit": 0.009408114302920326,
+        "large": 0.024919805128854586
+      }
+    },
+    "XGBoost": {
+      "height": {
+        "display_name": "Height",
+        "share": 0.032160508981840134,
+        "small": 0.021221318489123103,
+        "fit": 0.016170883046523764,
+        "large": 0.030171925470019536
+      },
+      "weight": {
+        "display_name": "Weight",
+        "share": 0.1467498738326921,
+        "small": 0.15793722424806036,
+        "fit": 0.028289805139510765,
+        "large": 0.12207117320916586
+      },
+      "bust_band": {
+        "display_name": "Bust band",
+        "share": 0.05469644190224667,
+        "small": 0.06446459280812511,
+        "fit": 0.009008862347801672,
+        "large": 0.04143509151938148
+      },
+      "bust_cup": {
+        "display_name": "Bust cup",
+        "share": 0.028376098417540407,
+        "small": 0.02011282869529896,
+        "fit": 0.014548047838550208,
+        "large": 0.024952804284777357
+      },
+      "body_type": {
+        "display_name": "Body type",
+        "share": 0.08143707025418194,
+        "small": 0.06522866717374305,
+        "fit": 0.013476957405731923,
+        "large": 0.09238073977905652
+      },
+      "age": {
+        "display_name": "Age",
+        "share": 0.04623762378156183,
+        "small": 0.026016019847830345,
+        "fit": 0.04068619897598304,
+        "large": 0.03043569299784576
+      },
+      "selected_size": {
+        "display_name": "Selected size",
+        "share": 0.39233011222399183,
+        "small": 0.44163671815302774,
+        "fit": 0.06369703551006936,
+        "large": 0.3188895677220501
+      },
+      "category": {
+        "display_name": "Clothing category",
+        "share": 0.1294372966407598,
+        "small": 0.07657183954366792,
+        "fit": 0.10874285969119549,
+        "large": 0.08661252537605849
+      },
+      "rental_occasion": {
+        "display_name": "Rental occasion",
+        "share": 0.0885749739651852,
+        "small": 0.05442143419397568,
+        "fit": 0.01837067592544774,
+        "large": 0.11328985748521214
+      }
+    }
+  },
+  "consistency": {
+    "spearman_share": 0.9,
+    "spearman_small": 0.8166666666666667,
+    "spearman_fit": 0.7333333333333334,
+    "spearman_large": 0.8666666666666667,
+    "top3_a": [
+      "selected_size",
+      "category",
+      "rental_occasion"
+    ],
+    "top3_b": [
+      "selected_size",
+      "weight",
+      "category"
+    ],
+    "top3_overlap": 2
+  },
+  "xgboost_fold_stability_share_std": {
+    "Height": 0.0013416547044902995,
+    "Weight": 0.004912691188328717,
+    "Bust band": 0.0007524887743609735,
+    "Bust cup": 0.006212457788677847,
+    "Body type": 0.003949242007704955,
+    "Age": 0.0015302089156211908,
+    "Selected size": 0.004837981509038999,
+    "Clothing category": 0.0017910047081212011,
+    "Rental occasion": 0.003707304098471971
+  },
+  "permutation_importance_macro_f1_drop": {
+    "Random Forest": {
+      "height": -0.0006690495279240705,
+      "weight": 0.02602564409115544,
+      "bust_band": 0.0041711247636120104,
+      "bust_cup": 0.0007191756913097258,
+      "body_type": 0.004126875159735399,
+      "age": 0.0007203875987754516,
+      "selected_size": 0.07734288830289268,
+      "category": 0.015545922536626821,
+      "rental_occasion": 0.007213396906172865
+    },
+    "XGBoost": {
+      "height": -0.0004972343689352732,
+      "weight": 0.05100126854762181,
+      "bust_band": 0.005850748431868935,
+      "bust_cup": -0.0009125471254960882,
+      "body_type": 0.0035454703629524964,
+      "age": 4.511250415195622e-05,
+      "selected_size": 0.10936603215592977,
+      "category": 0.005789547573594222,
+      "rental_occasion": 0.0041191228166589265
+    }
+  },
+  "latency_ms_per_row": {
+    "Random Forest": {
+      "predict_ms_per_row": 0.3078644999914104,
+      "explain_ms_per_row": 170.01418899999408
+    },
+    "XGBoost": {
+      "predict_ms_per_row": 0.053079999997862615,
+      "explain_ms_per_row": 0.9002450000116369
+    }
+  },
+  "local_examples": [
+    {
+      "example_id": "Example A",
+      "scenario": "correct_small",
+      "actual": "small",
+      "predicted": "small",
+      "payloads": {
+        "Random Forest": {
+          "schema_version": "1.0",
+          "prediction": "small",
+          "confidence": 0.4635,
+          "class_probabilities": {
+            "small": 0.4635,
+            "fit": 0.311,
+            "large": 0.2255
+          },
+          "top_factors": [
+            {
+              "feature": "selected_size",
+              "display_name": "Selected size",
+              "input_value": "24",
+              "direction": "supports",
+              "relative_contribution": 0.583,
+              "statement": "Selected size contributed toward the 'small' prediction."
+            },
+            {
+              "feature": "rental_occasion",
+              "display_name": "Rental occasion",
+              "input_value": "wedding",
+              "direction": "supports",
+              "relative_contribution": 0.1697,
+              "statement": "Rental occasion contributed toward the 'small' prediction."
+            },
+            {
+              "feature": "category",
+              "display_name": "Clothing category",
+              "input_value": "dress",
+              "direction": "supports",
+              "relative_contribution": 0.0556,
+              "statement": "Clothing category contributed toward the 'small' prediction."
+            }
+          ],
+          "competing_factors": [
+            {
+              "feature": "weight",
+              "display_name": "Weight",
+              "input_value": "165 lbs",
+              "direction": "against",
+              "relative_contribution": 0.0944,
+              "statement": "Weight pulled the model output away from 'small'."
+            },
+            {
+              "feature": "bust_band",
+              "display_name": "Bust band",
+              "input_value": "36",
+              "direction": "against",
+              "relative_contribution": 0.0292,
+              "statement": "Bust band pulled the model output away from 'small'."
+            }
+          ],
+          "explanation_note": "Factors show which inputs the model associated with this prediction and how strongly they influenced the model output. They describe the model, not causes."
+        },
+        "XGBoost": {
+          "schema_version": "1.0",
+          "prediction": "small",
+          "confidence": 0.4956,
+          "class_probabilities": {
+            "small": 0.4956,
+            "fit": 0.3068,
+            "large": 0.1976
+          },
+          "top_factors": [
+            {
+              "feature": "selected_size",
+              "display_name": "Selected size",
+              "input_value": "24",
+              "direction": "supports",
+              "relative_contribution": 0.6116,
+              "statement": "Selected size contributed toward the 'small' prediction."
+            },
+            {
+              "feature": "rental_occasion",
+              "display_name": "Rental occasion",
+              "input_value": "wedding",
+              "direction": "supports",
+              "relative_contribution": 0.0611,
+              "statement": "Rental occasion contributed toward the 'small' prediction."
+            },
+            {
+              "feature": "age",
+              "display_name": "Age",
+              "input_value": "28",
+              "direction": "supports",
+              "relative_contribution": 0.0339,
+              "statement": "Age contributed toward the 'small' prediction."
+            }
+          ],
+          "competing_factors": [
+            {
+              "feature": "weight",
+              "display_name": "Weight",
+              "input_value": "165 lbs",
+              "direction": "against",
+              "relative_contribution": 0.1451,
+              "statement": "Weight pulled the model output away from 'small'."
+            },
+            {
+              "feature": "height",
+              "display_name": "Height",
+              "input_value": "5' 2\"",
+              "direction": "against",
+              "relative_contribution": 0.0538,
+              "statement": "Height pulled the model output away from 'small'."
+            }
+          ],
+          "explanation_note": "Factors show which inputs the model associated with this prediction and how strongly they influenced the model output. They describe the model, not causes."
+        }
+      }
+    },
+    {
+      "example_id": "Example B",
+      "scenario": "correct_fit",
+      "actual": "fit",
+      "predicted": "fit",
+      "payloads": {
+        "Random Forest": {
+          "schema_version": "1.0",
+          "prediction": "fit",
+          "confidence": 0.4082,
+          "class_probabilities": {
+            "small": 0.194,
+            "fit": 0.4082,
+            "large": 0.3978
+          },
+          "top_factors": [
+            {
+              "feature": "rental_occasion",
+              "display_name": "Rental occasion",
+              "input_value": "wedding",
+              "direction": "supports",
+              "relative_contribution": 0.2854,
+              "statement": "Rental occasion contributed toward the 'fit' prediction."
+            },
+            {
+              "feature": "category",
+              "display_name": "Clothing category",
+              "input_value": "sheath",
+              "direction": "supports",
+              "relative_contribution": 0.2297,
+              "statement": "Clothing category contributed toward the 'fit' prediction."
+            },
+            {
+              "feature": "selected_size",
+              "display_name": "Selected size",
+              "input_value": "4",
+              "direction": "supports",
+              "relative_contribution": 0.1397,
+              "statement": "Selected size contributed toward the 'fit' prediction."
+            }
+          ],
+          "competing_factors": [
+            {
+              "feature": "bust_band",
+              "display_name": "Bust band",
+              "input_value": "34",
+              "direction": "against",
+              "relative_contribution": 0.0672,
+              "statement": "Bust band pulled the model output away from 'fit'."
+            }
+          ],
+          "explanation_note": "Factors show which inputs the model associated with this prediction and how strongly they influenced the model output. They describe the model, not causes."
+        },
+        "XGBoost": {
+          "schema_version": "1.0",
+          "prediction": "fit",
+          "confidence": 0.4447,
+          "class_probabilities": {
+            "small": 0.2049,
+            "fit": 0.4447,
+            "large": 0.3505
+          },
+          "top_factors": [
+            {
+              "feature": "category",
+              "display_name": "Clothing category",
+              "input_value": "sheath",
+              "direction": "supports",
+              "relative_contribution": 0.2708,
+              "statement": "Clothing category contributed toward the 'fit' prediction."
+            },
+            {
+              "feature": "rental_occasion",
+              "display_name": "Rental occasion",
+              "input_value": "wedding",
+              "direction": "supports",
+              "relative_contribution": 0.2358,
+              "statement": "Rental occasion contributed toward the 'fit' prediction."
+            },
+            {
+              "feature": "age",
+              "display_name": "Age",
+              "input_value": "35",
+              "direction": "supports",
+              "relative_contribution": 0.1605,
+              "statement": "Age contributed toward the 'fit' prediction."
+            }
+          ],
+          "competing_factors": [
+            {
+              "feature": "selected_size",
+              "display_name": "Selected size",
+              "input_value": "4",
+              "direction": "against",
+              "relative_contribution": 0.0583,
+              "statement": "Selected size pulled the model output away from 'fit'."
+            },
+            {
+              "feature": "bust_band",
+              "display_name": "Bust band",
+              "input_value": "34",
+              "direction": "against",
+              "relative_contribution": 0.0159,
+              "statement": "Bust band pulled the model output away from 'fit'."
+            }
+          ],
+          "explanation_note": "Factors show which inputs the model associated with this prediction and how strongly they influenced the model output. They describe the model, not causes."
+        }
+      }
+    },
+    {
+      "example_id": "Example C",
+      "scenario": "correct_large",
+      "actual": "large",
+      "predicted": "large",
+      "payloads": {
+        "Random Forest": {
+          "schema_version": "1.0",
+          "prediction": "large",
+          "confidence": 0.4798,
+          "class_probabilities": {
+            "small": 0.2122,
+            "fit": 0.3079,
+            "large": 0.4798
+          },
+          "top_factors": [
+            {
+              "feature": "rental_occasion",
+              "display_name": "Rental occasion",
+              "input_value": "everyday",
+              "direction": "supports",
+              "relative_contribution": 0.4084,
+              "statement": "Rental occasion contributed toward the 'large' prediction."
+            },
+            {
+              "feature": "selected_size",
+              "display_name": "Selected size",
+              "input_value": "4",
+              "direction": "supports",
+              "relative_contribution": 0.2724,
+              "statement": "Selected size contributed toward the 'large' prediction."
+            },
+            {
+              "feature": "category",
+              "display_name": "Clothing category",
+              "input_value": "top",
+              "direction": "supports",
+              "relative_contribution": 0.0748,
+              "statement": "Clothing category contributed toward the 'large' prediction."
+            }
+          ],
+          "competing_factors": [
+            {
+              "feature": "weight",
+              "display_name": "Weight",
+              "input_value": "110 lbs",
+              "direction": "against",
+              "relative_contribution": 0.076,
+              "statement": "Weight pulled the model output away from 'large'."
+            },
+            {
+              "feature": "body_type",
+              "display_name": "Body type",
+              "input_value": "petite",
+              "direction": "against",
+              "relative_contribution": 0.0752,
+              "statement": "Body type pulled the model output away from 'large'."
+            }
+          ],
+          "explanation_note": "Factors show which inputs the model associated with this prediction and how strongly they influenced the model output. They describe the model, not causes."
+        },
+        "XGBoost": {
+          "schema_version": "1.0",
+          "prediction": "large",
+          "confidence": 0.501,
+          "class_probabilities": {
+            "small": 0.1984,
+            "fit": 0.3006,
+            "large": 0.501
+          },
+          "top_factors": [
+            {
+              "feature": "rental_occasion",
+              "display_name": "Rental occasion",
+              "input_value": "everyday",
+              "direction": "supports",
+              "relative_contribution": 0.3476,
+              "statement": "Rental occasion contributed toward the 'large' prediction."
+            },
+            {
+              "feature": "selected_size",
+              "display_name": "Selected size",
+              "input_value": "4",
+              "direction": "supports",
+              "relative_contribution": 0.2175,
+              "statement": "Selected size contributed toward the 'large' prediction."
+            },
+            {
+              "feature": "category",
+              "display_name": "Clothing category",
+              "input_value": "top",
+              "direction": "supports",
+              "relative_contribution": 0.0383,
+              "statement": "Clothing category contributed toward the 'large' prediction."
+            }
+          ],
+          "competing_factors": [
+            {
+              "feature": "weight",
+              "display_name": "Weight",
+              "input_value": "110 lbs",
+              "direction": "against",
+              "relative_contribution": 0.1716,
+              "statement": "Weight pulled the model output away from 'large'."
+            },
+            {
+              "feature": "body_type",
+              "display_name": "Body type",
+              "input_value": "petite",
+              "direction": "against",
+              "relative_contribution": 0.0771,
+              "statement": "Body type pulled the model output away from 'large'."
+            }
+          ],
+          "explanation_note": "Factors show which inputs the model associated with this prediction and how strongly they influenced the model output. They describe the model, not causes."
+        }
+      }
+    },
+    {
+      "example_id": "Example D",
+      "scenario": "misclassified_small_as_fit",
+      "actual": "small",
+      "predicted": "fit",
+      "payloads": {
+        "Random Forest": {
+          "schema_version": "1.0",
+          "prediction": "fit",
+          "confidence": 0.4081,
+          "class_probabilities": {
+            "small": 0.3801,
+            "fit": 0.4081,
+            "large": 0.2118
+          },
+          "top_factors": [
+            {
+              "feature": "selected_size",
+              "display_name": "Selected size",
+              "input_value": "8",
+              "direction": "supports",
+              "relative_contribution": 0.4548,
+              "statement": "Selected size contributed toward the 'fit' prediction."
+            },
+            {
+              "feature": "category",
+              "display_name": "Clothing category",
+              "input_value": "sheath",
+              "direction": "supports",
+              "relative_contribution": 0.3246,
+              "statement": "Clothing category contributed toward the 'fit' prediction."
+            },
+            {
+              "feature": "rental_occasion",
+              "display_name": "Rental occasion",
+              "input_value": "wedding",
+              "direction": "supports",
+              "relative_contribution": 0.0644,
+              "statement": "Rental occasion contributed toward the 'fit' prediction."
+            }
+          ],
+          "competing_factors": [
+            {
+              "feature": "weight",
+              "display_name": "Weight",
+              "input_value": "125 lbs",
+              "direction": "against",
+              "relative_contribution": 0.0535,
+              "statement": "Weight pulled the model output away from 'fit'."
+            },
+            {
+              "feature": "age",
+              "display_name": "Age",
+              "input_value": "26",
+              "direction": "against",
+              "relative_contribution": 0.0383,
+              "statement": "Age pulled the model output away from 'fit'."
+            }
+          ],
+          "explanation_note": "Factors show which inputs the model associated with this prediction and how strongly they influenced the model output. They describe the model, not causes."
+        },
+        "XGBoost": {
+          "schema_version": "1.0",
+          "prediction": "fit",
+          "confidence": 0.4264,
+          "class_probabilities": {
+            "small": 0.3976,
+            "fit": 0.4264,
+            "large": 0.1761
+          },
+          "top_factors": [
+            {
+              "feature": "selected_size",
+              "display_name": "Selected size",
+              "input_value": "8",
+              "direction": "supports",
+              "relative_contribution": 0.3111,
+              "statement": "Selected size contributed toward the 'fit' prediction."
+            },
+            {
+              "feature": "category",
+              "display_name": "Clothing category",
+              "input_value": "sheath",
+              "direction": "supports",
+              "relative_contribution": 0.2265,
+              "statement": "Clothing category contributed toward the 'fit' prediction."
+            },
+            {
+              "feature": "weight",
+              "display_name": "Weight",
+              "input_value": "125 lbs",
+              "direction": "supports",
+              "relative_contribution": 0.0851,
+              "statement": "Weight contributed toward the 'fit' prediction."
+            }
+          ],
+          "competing_factors": [
+            {
+              "feature": "age",
+              "display_name": "Age",
+              "input_value": "26",
+              "direction": "against",
+              "relative_contribution": 0.2408,
+              "statement": "Age pulled the model output away from 'fit'."
+            },
+            {
+              "feature": "bust_cup",
+              "display_name": "Bust cup",
+              "input_value": "d",
+              "direction": "against",
+              "relative_contribution": 0.0365,
+              "statement": "Bust cup pulled the model output away from 'fit'."
+            }
+          ],
+          "explanation_note": "Factors show which inputs the model associated with this prediction and how strongly they influenced the model output. They describe the model, not causes."
+        }
+      }
+    }
+  ],
+  "leading_candidate": {
+    "model": "XGBoost (Balanced Sample Weights)",
+    "role": "leading production candidate (not final; sealed holdout not yet evaluated)",
+    "macro_f1_benchmark": "Random Forest (Balanced)",
+    "rationale": [
+      "Random Forest remains best on the primary CV metric (Macro F1 0.3682 vs 0.3612).",
+      "XGBoost has higher CV balanced accuracy, Macro PR-AUC and recall for small and large.",
+      "XGBoost predicts faster and explains ~190x faster per row (native pred_contribs).",
+      "XGBoost explanations need no SHAP dependency at serving time.",
+      "Both models agree on the most important business features (Spearman rho 0.90)."
+    ],
+    "caveat": "XGBoost trails Random Forest on Macro F1; it is not better in every respect."
+  },
+  "leading_candidate_status": "leading candidate pending sealed-holdout evaluation; not the final production model"
+}
